@@ -1,0 +1,22 @@
+# PR Response Doc
+
+## Comment 1 — Rename
+I renamed the watchlist service method from `save_to_watchlist()` to `add_to_watchlist()` and updated the watchlist route to call the new method. To make sure I did not miss any references, I searched the project for both the old and new method names across the repository before finalizing the change. I also verified the rename by re-running the watchlist test suite after the change.
+
+## Comment 2 — Deduplication
+I added deduplication logic to `add_to_watchlist()` by following the same pattern used in `add_to_collection()` in the collection service. I modeled the behavior on the existing collection implementation, which checks whether a user already has the film before adding a new entry. I verified the logic by adding a regression test that attempts to add the same film twice and confirms the second call raises the duplicate error.
+
+## Comment 3 — Missing test
+I created a new test file at `tests/test_watchlist.py` and used `tests/test_collection.py` as the implementation model. In particular, I followed the same fixture and assertion structure used by `test_add_to_collection_nonexistent_film_raises`, including the app fixture, sample user fixture, and the `pytest.raises(...)` pattern. I verified the new test file by running:
+
+```bash
+pytest tests/test_watchlist.py -v
+```
+
+The run completed successfully with 3 passing tests.
+
+## Comment 4 — Default visibility
+I would keep the default as `public=True` because it optimizes for the most common onboarding experience: a user adds a film to their watchlist and expects it to be immediately visible to others in the app rather than being hidden by default. That makes the feature feel more social and easier to discover, especially for a community-oriented app like CineLog. The tradeoff of choosing `public=False` instead is that it would preserve more privacy and reduce accidental sharing, but it would also make the feature feel less useful at first because new users would need to actively opt in to visibility after adding items.
+
+## Comment 5 — Sort order
+I would use date-added ordering for the watchlist list because it better reflects the user's current intent than alphabetical sorting. The maintainer's reasoning makes sense in that a watchlist is often a living, time-sensitive list of things a person wants to act on soon, so the most recently added items are usually the most relevant. Alphabetical sorting is easier to scan for a known title, but it makes the list feel static and less helpful for surfacing what the user has just decided to prioritize. I think date-added ordering gives the feature a more dynamic and personally relevant experience while still being simple to reason about in the UI.
