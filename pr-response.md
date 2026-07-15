@@ -1,5 +1,8 @@
 # PR Response Doc
 
+## AI Usage
+I used AI tools during this project primarily for codebase orientation and pattern confirmation. I asked it to help me understand the collection-service pattern so I could mirror the same deduplication and error-handling structure in the watchlist implementation, and I also used it to check whether the branch history and commit message format were aligning with the repository’s conventions. For Comment 4 and Comment 5, the AI helped me brainstorm a stronger argument structure, but the final wording was then revised by me to reflect the product tradeoffs I actually wanted to defend: `public=True` for discoverability and date-added ordering for freshness and relevance.
+
 ## Comment 1 — Rename
 I renamed the watchlist service method from `save_to_watchlist()` to `add_to_watchlist()` and updated the watchlist route to call the new method. To make sure I did not miss any references, I searched the project for both the old and new method names across the repository before finalizing the change. I also verified the rename by re-running the watchlist test suite after the change.
 
