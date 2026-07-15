@@ -26,3 +26,20 @@ I fetched the latest `origin/main` and rebased `feature/watchlist` on top of it 
 
 ## Screenshot
 ![Git history screenshot](image.png)
+
+## PR Description
+This PR adds a watchlist feature so a user can add films they want to see later without duplicating entries. The implementation introduces the watchlist service method and route in the same style as the existing collection flow, with error handling for missing films and duplicate adds.
+
+Design decisions:
+- I kept the visibility default as `public=True` because it optimizes for the most common onboarding behavior: a new user adds a film and expects it to be visible immediately rather than having to turn visibility on manually.
+- I used date-added ordering for the watchlist list because a watchlist is a living queue of recent intent, so showing the newest additions first makes the list feel more relevant and actionable than alphabetical sorting.
+
+Manual testing steps:
+1. Install the project dependencies with `pip install -r requirements.txt`.
+2. Start the app with `python app.py`.
+3. Create or reuse a `User` and a `Film` record in the database.
+4. Send a `POST` request to the watchlist endpoint, for example `/watchlist/<user_id>/add`, with JSON like `{ "film_id": "<uuid>" }`.
+5. Confirm the response returns the added watchlist payload and that the film is stored once.
+6. Repeat the same `POST` request with the same `film_id` and confirm the duplicate request raises the expected conflict error instead of creating a second entry.
+7. Send a request with a fake or nonexistent `film_id` and confirm the service returns the expected `FilmNotFoundError` behavior.
+8. Verify the watchlist list displays entries in newest-first order to confirm the chosen sort behavior.
