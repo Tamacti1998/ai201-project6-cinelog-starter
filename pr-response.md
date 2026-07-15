@@ -23,3 +23,6 @@ I would use date-added ordering for the watchlist list because it better reflect
 
 ## Comment 6 — Rebase
 I fetched the latest `origin/main` and rebased `feature/watchlist` on top of it with `git fetch origin` and `git rebase origin/main`. The conflict that mattered here was the repository’s UUID migration on `main`: the watchlist work had still been using placeholder or integer-style identifiers, while the base branch now expects film IDs to be UUID strings. I resolved that by updating the watchlist service, route, and tests to use the project’s UUID-based `Film` model consistently and by validating the result through the watchlist test run. I confirmed the conflict was fully addressed by verifying that the rebase completed cleanly and that the branch history remained linear: the branch is up to date with `origin/main`, and the merge-commit count for `origin/main..HEAD` is `0`.
+
+## Screenshot
+![Git history screenshot](image.png)
